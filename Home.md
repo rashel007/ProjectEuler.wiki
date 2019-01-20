@@ -51,3 +51,83 @@ By considering the terms in the Fibonacci sequence whose values do not exceed fo
         `}while (temp3 < 4000000);`
         
          `System.out.println(result);`
+
+---------------------------------------------------------------------------------------------------------------
+
+
+# Problem 3
+_The prime factors of 13195 are 5, 7, 13 and 29.
+What is the largest prime factor of the number 600851475143 ?_
+
+**Solve**
+
+       ` long temp1 = 600851475143L;`
+    
+        `long i = 2L;`
+        
+        `out:`
+        `do {`
+            
+            `if (temp1 % i == 0){`
+                `// System.out.println(i);`
+                `long k = 2L;`
+                
+                `do {`
+                    
+                    `if (i % k ==0){`
+                        `continue out;`
+                    `}`
+                    `k++;`
+                    
+                    
+                `}while ( k < i);`
+                
+                `System.out.println(i); `
+            `}`
+            `i++;`
+            
+        `}while(i < temp1);`
+
+---------------------------------------------------------------------------------------------------------------
+
+
+# Problem 4
+_A palindromic number reads the same both ways. The largest palindrome made from the product of two 2-digit numbers is 9009 = 91 × 99.
+
+Find the largest palindrome made from the product of two 3-digit numbers._
+
+**Solve**
+
+         Integer palindromeNum = 0;
+
+
+         for (int i =100; i < 1000 ; i++) {
+		for (int j = 100; j < 1000; j++) {
+			int num = i * j;
+			if (isPalindromeNumber(num)) {		
+				if ( num > palindromeNum) {
+						palindromeNum = num;
+					}
+				}
+			}
+		}
+		System.out.println(palindromeNum);	
+	}
+
+	 boolean isPalindromeNumber( int num ) {
+
+			String numString = String.valueOf(num);
+		       ArrayList<Character> charString = new ArrayList<Character>();
+			for ( char c : numString.toCharArray()) {
+				charString.add(c);
+			}
+			numString = "";
+			for (int i= charString.size() - 1;i >= 0 ; i--) {		
+				numString = numString + charString.get(i);
+			}
+			String num2 = String.valueOf(num);
+			if (numString.matches(num2)) {
+				return true;
+			}
+			return false;
+		}
