@@ -5,7 +5,8 @@ Find the sum of all the multiples of 3 or 5 below 1000._
 
 **Solve**
 
-`int resultSumMax = 1000;
+`
+int resultSumMax = 1000;
         int resultSum = 0;
         int i = 1;
         
@@ -19,4 +20,5 @@ Find the sum of all the multiples of 3 or 5 below 1000._
             
         }while (i < 10);
         
-        System.out.println(resultSum);`
+        System.out.println(resultSum);
+`
